@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS kasir_ver2_db;
+USE kasir_ver2_db;
+
+CREATE TABLE IF NOT EXISTS pegawai (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    no_hp VARCHAR(20) NOT NULL,
+    jabatan VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    pin VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS barang (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_barang VARCHAR(100) NOT NULL,
+    harga DECIMAL(10,2) NOT NULL,
+    stok INT NOT NULL DEFAULT 0,
+    gambar VARCHAR(255) DEFAULT NULL,
+    diskon_nominal DECIMAL(10,2) NOT NULL DEFAULT 0,
+    diskon_persen DECIMAL(5,2) NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS transaksi (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tanggal DATETIME NOT NULL,
+    id_pegawai INT NOT NULL,
+    nama_pembeli VARCHAR(100) NOT NULL,
+    total_bayar DECIMAL(10,2) NOT NULL,
+    pajak DECIMAL(10,2) NOT NULL DEFAULT 0,
+    metode_pembayaran VARCHAR(20) NOT NULL DEFAULT 'Cash'
+);
+
+CREATE TABLE IF NOT EXISTS detail_transaksi (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_transaksi INT NOT NULL,
+    id_barang INT NOT NULL,
+    qty INT NOT NULL
+);
